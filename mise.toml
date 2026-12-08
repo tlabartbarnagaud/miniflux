@@ -5,7 +5,7 @@ golangci-lint = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 
 [env]
-DATABASE_URL = "postgres://postgres:postgres@localhost:5432/miniflux2?sslmode=d>"
+DATABASE_URL = "postgres://postgres:postgres@localhost:5432/miniflux2?sslmode=disable"
 DEBUG = "1"
 RUN_MIGRATIONS = "1"
 CREATE_ADMIN = "1"
