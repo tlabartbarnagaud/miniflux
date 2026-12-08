@@ -1,0 +1,43 @@
+[tools]
+go = "1.26"
+golangci-lint = "latest"
+"go:github.com/go-delve/delve/cmd/dlv" = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+
+[env]
+DATABASE_URL = "postgres://postgres:postgres@localhost:5432/miniflux2?sslmode=d>
+DEBUG = "1"
+RUN_MIGRATIONS = "1"
+CREATE_ADMIN = "1"
+ADMIN_USERNAME = "admin"
+ADMIN_PASSWORD = "password"
+
+
+[tasks.setup]
+description = "Télécharge les dépendances Go"
+run = "go mod download"
+
+[tasks.test]
+description = "Lance les tests unitaires"
+run = "go test -p 1 ./..."
+
+[tasks.build]
+description = "Compile le binaire Miniflux"
+run = "make miniflux"
+
+[tasks.db-up]
+description = "Démarre PostgreSQL avec Podman"
+run = "podman compose up -d"
+
+[tasks.db-down]
+description = "Arrête la base PostgreSQL"
+run = "podman compose down"
+
+[tasks.lint]
+description = "Vérifie la qualité et le formatage du code"
+run = "golangci-lint run"
+
+[tasks.dev]
+description = "Démarre la DB et lance Miniflux"
+depends = ["db-up"]
+run = "make run"
